@@ -105,6 +105,11 @@ $ make -C tests && make -C tests run
 # CMake
 $ cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
 
+# CMake install + consumption (find_package(TinyGLTF) -> tinygltf::tinygltf)
+$ cmake -B build -DCMAKE_INSTALL_PREFIX=/opt/tinygltf && cmake --build build && cmake --install build
+#   CMakeLists.txt:  find_package(TinyGLTF CONFIG REQUIRED)
+#                    target_link_libraries(app PRIVATE tinygltf::tinygltf)
+
 # Meson
 $ meson setup build && meson compile -C build && meson test -C build
 
