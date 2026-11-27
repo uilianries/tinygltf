@@ -37,6 +37,11 @@ jobs:
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
 
+      - name: Install
+        run: |
+          cmake --install build --prefix "$RUNNER_TEMP/tinygltf-install"
+          find "$RUNNER_TEMP/tinygltf-install" -type f | sort
+
   # Linux x64 - Clang 21
   linux-clang-x64:
     runs-on: ubuntu-24.04
